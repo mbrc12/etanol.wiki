@@ -16,8 +16,8 @@ Basic CLI tool that:
 ## Second Evaluation Goals:
 ### Analysis
 - [ ] Nullability analysis would be implemented, as described on the nullability analysis page for this wiki.
-- [ ] Previously `java.io` etc. were being considered as strongly impure without any check. What has been decided now is that this is not required as most of these methods would have exceptions, which are already considered `StrongImpure`. So this check will be removed.
-- [ ] `Varargs` check will be removed, because at the bytecode level, varargs are just simple arrays, which are already accounted for in the present analysis.
+- [x] Previously `java.io` etc. were being considered as strongly impure without any check. What has been decided now is that this is not required as most of these methods would have exceptions, which are already considered `StrongImpure`. So this check will be removed.
+- [x] `Varargs` check will be removed, because at the bytecode level, varargs are just simple arrays, which are already accounted for in the present analysis.
 - [ ] `Local` already calculates the positions of the mutations. But this information is disregarded during the final output. This will no longer be the case, and `Local` will carry with itself the positions of the parameter objects it modifies.
 - [ ] If something reads from a field, it should be marked as `Local` with the appropriate positions marked. This subtle change would be incorporated during this phase.
 #### Low priority changes
