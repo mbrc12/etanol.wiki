@@ -16,27 +16,27 @@ The analysis must at minimum create a control flow graph.
 
 ## Second Evaluation Goals:
 ### Analysis
-- Nullability analysis would be implemented, as described on the nullability analysis page for this wiki.
-- Previously `java.io` etc. were being considered as strongly impure without any check. What has been decided now is that this is not required as most of these methods would have exceptions, which are already considered `StrongImpure`. So this check will be removed.
-- `Varargs` check will be removed, because at the bytecode level, varargs are just simple arrays, which are already accounted for in the present analysis.
-- `Local` already calculates the positions of the mutations. But this information is disregarded during the final output. This will no longer be the case, and `Local` will carry with itself the positions of the parameter objects it modifies.
-- If something reads from a field, it should be marked as `Local` with the appropriate positions marked. This subtle change would be incorporated during this phase.
+- [ ] Nullability analysis would be implemented, as described on the nullability analysis page for this wiki.
+- [ ] Previously `java.io` etc. were being considered as strongly impure without any check. What has been decided now is that this is not required as most of these methods would have exceptions, which are already considered `StrongImpure`. So this check will be removed.
+- [ ] `Varargs` check will be removed, because at the bytecode level, varargs are just simple arrays, which are already accounted for in the present analysis.
+- [ ] `Local` already calculates the positions of the mutations. But this information is disregarded during the final output. This will no longer be the case, and `Local` will carry with itself the positions of the parameter objects it modifies.
+- [ ] If something reads from a field, it should be marked as `Local` with the appropriate positions marked. This subtle change would be incorporated during this phase.
 #### Low priority changes
-- Analyze `invokedynamic`, but before that check if that actually impacts anything by first comparing the results of `Java 7` and `Java 8`'s `rt.jar`.
-- Handle the `wide` instruction.
+- [ ] Analyze `invokedynamic`, but before that check if that actually impacts anything by first comparing the results of `Java 7` and `Java 8`'s `rt.jar`.
+- [ ] Handle the `wide` instruction.
 
 ### Architecture
-- It has been decided that the tool should work on a per-package system rather than committing everything to a central database.
+- [ ] It has been decided that the tool should work on a per-package system rather than committing everything to a central database.
 
 ### UI
-- Currently the tool manually parses command-line arguments. For more idiomatic code, this should be refactored to use the `optparse-applicative` library.
+- [ ] Currently the tool manually parses command-line arguments. For more idiomatic code, this should be refactored to use the `optparse-applicative` library.
 
 ### Testing
-- The test suite should be built, and uploaded for stable test-sets across builds.
+- [ ] The test suite should be built, and uploaded for stable test-sets across builds.
 > - This involves writing code in the `test/` directory.
 > - The test data would be `rt.jar` from Java 7, Java 8, and the Google Guava library.
-- Continuous Integration via CircleCI should be setup.
+- [ ] Continuous Integration via CircleCI should be setup.
 
 ### Performance improvements.
-- It appears that reading of files from disk is causing significant slowdown for the tool. To address this, atleast for `.jar` files, it is required that all the extraction is done _in-RAM_.
-- Verbosity option should be added, to disable the global `trace` behaviour. At present this would be implemented via `unsafePerformIO` and `IORef`s, but future migration to `Reader` monads is expected.
+- [ ] It appears that reading of files from disk is causing significant slowdown for the tool. To address this, atleast for `.jar` files, it is required that all the extraction is done _in-RAM_.
+- [ ] Verbosity option should be added, to disable the global `trace` behaviour. At present this would be implemented via `unsafePerformIO` and `IORef`s, but future migration to `Reader` monads is expected.
