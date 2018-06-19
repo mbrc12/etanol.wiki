@@ -39,4 +39,4 @@ The analysis must at minimum create a control flow graph.
 
 ### Performance improvements.
 - [ ] It appears that reading of files from disk is causing significant slowdown for the tool. To address this, atleast for `.jar` files, it is required that all the extraction is done _in-RAM_.
-- [ ] Verbosity option should be added, to disable the global `trace` behaviour. At present this would be implemented via `unsafePerformIO` and `IORef`s, but future migration to `Reader` monads is expected.
+- [x] Verbosity option should be added, to disable the global `trace` behaviour. At present this would be implemented via `unsafePerformIO` and `IORef`s, but future migration to `Reader` monads is expected.
