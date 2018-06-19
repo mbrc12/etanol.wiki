@@ -9,10 +9,9 @@ This GSoC project will be done by me, [Mriganka Basu Roy Chowdhury](https://gith
 ## First Evaluation Goals
 
 Basic CLI tool that:
-- Can take a jar file as input an output a file that stores the mutability output for all the arguments of all the methods of all the classes.
-- Can read files from previous analysis to aid in the current analysis.
-
-The analysis must at minimum create a control flow graph.
+- [x] Can take a jar file as input an output a file that stores the mutability output for all the arguments of all the methods of all the classes.
+- [x] Can read files from previous analysis to aid in the current analysis.
+- [x] The analysis must at minimum create a control flow graph.
 
 ## Second Evaluation Goals:
 ### Analysis
