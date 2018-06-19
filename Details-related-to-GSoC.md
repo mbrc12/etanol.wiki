@@ -40,3 +40,4 @@ The analysis must at minimum create a control flow graph.
 ### Performance improvements.
 - [ ] It appears that reading of files from disk is causing significant slowdown for the tool. To address this, atleast for `.jar` files, it is required that all the extraction is done _in-RAM_.
 - [x] Verbosity option should be added, to disable the global `trace` behaviour. At present this would be implemented via `unsafePerformIO` and `IORef`s, but future migration to `Reader` monads is expected.
+> **Post Implementation Note** : This was finally implemented without `IORef`'s by reading in a global config file (only once though), but used `unsafePerformIO`. The code for this is in `EtanolTools.Unsafe`, and does not allow any write access externally. Logging support was added, which has several levels of severity (verbosity), which is used to replace the `trace` and `traceM` functions for more specific control.
