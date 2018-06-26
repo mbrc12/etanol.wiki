@@ -15,7 +15,7 @@ Basic CLI tool that:
 
 ## Second Evaluation Goals:
 ### Analysis
-- [ ] Nullability analysis would be implemented, as described on the nullability analysis page for this wiki.
+- [x] Nullability analysis would be implemented, as described on the nullability analysis page for this wiki.
 - [x] Previously `java.io` etc. were being considered as strongly impure without any check. What has been decided now is that this is not required as most of these methods would have exceptions, which are already considered `StrongImpure`. So this check will be removed.
 - [x] `Varargs` check will be removed, because at the bytecode level, varargs are just simple arrays, which are already accounted for in the present analysis.
 - [ ] `Local` already calculates the positions of the mutations. But this information is disregarded during the final output. This will no longer be the case, and `Local` will carry with itself the positions of the parameter objects it modifies.
@@ -25,10 +25,10 @@ Basic CLI tool that:
 - [ ] Handle the `wide` instruction.
 
 ### Architecture
-- [ ] It has been decided that the tool should work on a per-package system rather than committing everything to a central database.
+- [x] It has been decided that the tool should work on a per-package system rather than committing everything to a central database.
 
 ### UI
-- [ ] Currently the tool manually parses command-line arguments. For more idiomatic code, this should be refactored to use the `optparse-applicative` library.
+- [x] Currently the tool manually parses command-line arguments. For more idiomatic code, this should be refactored to use the `optparse-applicative` library.
 
 ### Testing
 - [ ] The test suite should be built, and uploaded for stable test-sets across builds.
@@ -37,6 +37,6 @@ Basic CLI tool that:
 - [ ] Continuous Integration via CircleCI should be setup.
 
 ### Performance improvements.
-- [ ] It appears that reading of files from disk is causing significant slowdown for the tool. To address this, atleast for `.jar` files, it is required that all the extraction is done _in-RAM_.
+- [x] It appears that reading of files from disk is causing significant slowdown for the tool. To address this, atleast for `.jar` files, it is required that all the extraction is done _in-RAM_.
 - [x] Verbosity option should be added, to disable the global `trace` behaviour. At present this would be implemented via `unsafePerformIO` and `IORef`s, but future migration to `Reader` monads is expected.
 > **Post Implementation Note** : This was finally implemented without `IORef`'s by reading in a global config file (only once though), but used `unsafePerformIO`. The code for this is in `EtanolTools.Unsafe`, and does not allow any write access externally. Logging support was added, which has several levels of severity (verbosity), which is used to replace the `trace` and `traceM` functions for more specific control.
