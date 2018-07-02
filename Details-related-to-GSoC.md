@@ -33,9 +33,10 @@ Basic CLI tool that:
 - [x] Currently the tool manually parses command-line arguments. For more idiomatic code, this should be refactored to use the `optparse-applicative` library.
 
 ### Testing
-- [ ] The test suite should be built, and uploaded for stable test-sets across builds.
+- [x] The test suite should be built, and uploaded for stable test-sets across builds.
 > - This involves writing code in the `test/` directory.
 > - The test data would be `rt.jar` from Java 7, Java 8, and the Google Guava library.
+> **NOTE:** The test data has been uploaded in `mbrc12/test-suites` and consists of the above libraries.
 - [ ] Continuous Integration via CircleCI should be setup.
 
 ### Performance improvements.
