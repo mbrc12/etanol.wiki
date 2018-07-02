@@ -19,7 +19,9 @@ Basic CLI tool that:
 - [x] Previously `java.io` etc. were being considered as strongly impure without any check. What has been decided now is that this is not required as most of these methods would have exceptions, which are already considered `StrongImpure`. So this check will be removed.
 - [x] `Varargs` check will be removed, because at the bytecode level, varargs are just simple arrays, which are already accounted for in the present analysis.
 - [ ] `Local` already calculates the positions of the mutations. But this information is disregarded during the final output. This will no longer be the case, and `Local` will carry with itself the positions of the parameter objects it modifies.
-- [ ] If something reads from a field, it should be marked as `Local` with the appropriate positions marked. This subtle change would be incorporated during this phase.
+- [x] If something reads from a field, it should be marked as `Impure`, if the accessed field is not `FinalStatic`. The final static case is already handled by `getstatic`, so `getfield` accesses make everything
+`Impure`.
+
 #### Low priority changes
 - [ ] Analyze `invokedynamic`, but before that check if that actually impacts anything by first comparing the results of `Java 7` and `Java 8`'s `rt.jar`.
 - [ ] Handle the `wide` instruction.
